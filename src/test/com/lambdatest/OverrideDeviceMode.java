@@ -12,7 +12,7 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.devtools.DevTools;
 import org.openqa.selenium.devtools.HasDevTools;
-import org.openqa.selenium.devtools.v150.emulation.Emulation;
+import org.openqa.selenium.devtools.v158.emulation.Emulation;
 import org.openqa.selenium.remote.Augmenter;
 import org.openqa.selenium.remote.DesiredCapabilities;
 import org.openqa.selenium.remote.RemoteWebDriver;
@@ -28,7 +28,7 @@ public class OverrideDeviceMode {
     public void setup() throws MalformedURLException {
         DesiredCapabilities capabilities = new DesiredCapabilities();
         capabilities.setCapability("browserName", "Chrome");
-        capabilities.setCapability("browserVersion", "latest");
+        capabilities.setCapability("browserVersion", "158"); // must match selenium-devtools-vNN in pom.xml
         HashMap<String, Object> ltOptions = new HashMap<String, Object>();
         ltOptions.put("user", System.getenv("LT_USERNAME"));
         ltOptions.put("accessKey", System.getenv("LT_ACCESS_KEY"));
@@ -53,7 +53,7 @@ public class OverrideDeviceMode {
 
         devTools.send(Emulation.setDeviceMetricsOverride(414, 736, 50, true,
                 empty(), empty(), empty(), empty(), empty(), empty(),
-                empty(), empty(), empty(), empty(), empty(), empty()));
+                empty(), empty(), empty(), empty(), empty(), empty(), empty(), empty()));
         driver.get("http://whatismyscreenresolution.net/");
         String resolution = driver.findElement(By.id("resolution")).getText();
 
