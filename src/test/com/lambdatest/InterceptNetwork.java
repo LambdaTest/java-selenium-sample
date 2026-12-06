@@ -29,7 +29,7 @@ public class InterceptNetwork {
     public void setup() throws MalformedURLException {
         DesiredCapabilities capabilities = new DesiredCapabilities();
         capabilities.setCapability("browserName", "Chrome");
-        capabilities.setCapability("browserVersion", "latest");
+        capabilities.setCapability("browserVersion", "158"); // must match selenium-devtools-vNN in pom.xml
         HashMap<String, Object> ltOptions = new HashMap<String, Object>();
         ltOptions.put("user", System.getenv("LT_USERNAME"));
         ltOptions.put("accessKey", System.getenv("LT_ACCESS_KEY"));
